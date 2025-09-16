@@ -1,0 +1,385 @@
+body {
+    background-color: rgb(255, 255, 255);
+    margin: 0%;
+    padding: 0%;
+    gap: 0%;
+}
+
+.header {
+    background-color: cornflowerblue;
+    display: flex;
+    padding: 20px;
+    gap:20px;
+    
+}
+
+#titolo {
+    color: rgb(255, 255, 255);
+}
+
+.img_cont {
+    height: 50px;
+    width: 50px;
+    
+}
+
+#img_controller {
+    width: 100%;
+    height: 100%;
+}
+
+.buttons_array_map {
+
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    gap:20px;
+}
+
+
+
+#switchArrayMode {
+    
+    font-size: 30px;
+    border-radius: 20px ;
+    padding: 5px 10px;
+    cursor: pointer;
+    border: 2px solid black; /* aggiungi un bordo così vedi bene l’effetto */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#switchArrayMode:hover {
+  background: linear-gradient(to bottom,#7474BF,#348AC7); 
+    
+}
+
+#lista_img {
+    width: 50px;
+    height: 40px;
+    
+}
+
+
+
+#switchMapMode {
+    font-size: 30px;
+    border-radius: 20px ;
+    padding: 5px 15px;
+    cursor: pointer;
+    border: 2px solid black; /* aggiungi un bordo così vedi bene l’effetto */
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items:center;
+    gap: 10px;
+    
+}
+
+#switchMapMode:hover {
+    background: linear-gradient(to bottom,#7474BF,#348AC7); 
+}
+
+
+#map_img {
+    width: 50px;
+    height: 40px;
+    
+}
+
+#arrayContainer,
+#mapContainer {
+    display: none; /* nascosti di default */
+}
+
+/* -------- fine css pagina generale --------------  */
+
+/* -------- inizio css contenitore array --------------  */
+
+/* Contenitore Array Mode */
+#arrayContainer {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+}
+
+/* Controlli input, select, button */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+    justify-content: center;
+}
+
+.controls input[type="text"],
+.controls select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.controls input[type="text"]:focus,
+.controls select:focus {
+    border-color: #4a90e2;
+}
+
+/* Bottoni */
+.controls button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.controls button:hover {
+    transform: translateY(-1px);
+}
+
+/* Colore singolo per ciascun bottone */
+#aggiungiGioco {
+    background-color: #2ecc71;
+    color: white;
+}
+
+#aggiungiGioco:hover {
+    background-color: #27ae60;
+}
+
+#cancellaTuttoBtn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+#cancellaTuttoBtn:hover {
+    background-color: #c0392b;
+}
+
+#tuttoCompletatoBtn {
+    background-color: #f39c12;
+    color: white;
+}
+
+#tuttoCompletatoBtn:hover {
+    background-color: #d68910;
+}
+
+#aggiungiFake {
+    background-color: blue;
+    color: white;
+}
+
+#aggiungiFake:hover {
+    background-color: #0d00ff;
+}
+
+#tastoRicerca {
+    background-color: #3498db;
+    color: white;
+}
+
+#tastoRicerca:hover {
+    background-color: #2980b9;
+}
+
+/* Tabella Array Mode */
+#tabella {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#tabella th,
+#tabella td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+#tabella th {
+    background-color: #4a90e2;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#tabella tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+#tabella tr:hover {
+    background-color: #e9f4ff;
+}
+
+/* Status con pallino */
+.status-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.status-dot span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-completato span {
+    background-color: green;
+}
+
+.status-noncompletato span {
+    background-color: red;
+}
+
+/* Colonna bottoni riga */
+.action-buttons button {
+    margin: 0 4px;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.action-buttons button.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.action-buttons button.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+.action-buttons button.toggle-btn {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.action-buttons button.toggle-btn:hover {
+    background-color: #27ae60;
+}
+
+
+
+
+/* ------------------ Contenitore tabella mappa --------------- */ 
+
+
+.Mappa_container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #f9f4e8;
+    border: 2px solid #d2b48c;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    font-family: 'Georgia', serif;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.Mappa_container input,
+.Mappa_container select,
+.Mappa_container button {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #a88c6f;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.Mappa_container button {
+    background-color: #d2b48c;
+    color: #3b2f2f;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.Mappa_container button:hover {
+    background-color: #c3a678;
+    transform: translateY(-2px);
+}
+
+.Mappa_container h3 {
+    margin: 10px 0;
+    font-size: 20px;
+    color: #4b3b2a;
+}
+
+
+
+#tableContainerMap {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #f9f4e8; /* colore carta antica */
+    border: 2px solid #d2b48c;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    font-family: 'Georgia', serif;
+}
+
+/* Tabella */
+#tableContainerMap table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(255,255,255,0.9);
+}
+
+/* Header */
+#tableContainerMap th {
+    background-color: #e0d4b8;
+    color: #4b3b2a;
+    font-weight: bold;
+    padding: 10px;
+    text-align: left;
+    border-bottom: 2px solid #c3a678;
+}
+
+/* Celle */
+#tableContainerMap td {
+    padding: 10px;
+    border-bottom: 1px solid #c3a678;
+    color: #3b2f2f;
+}
+
+/* Righe alternate */
+#tableContainerMap tr:nth-child(even) {
+    background-color: rgba(227, 216, 196, 0.5);
+}
+
+/* Pulsanti */
+#tableContainerMap button {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid #a88c6f;
+    background-color: #d2b48c;
+    color: #3b2f2f;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#tableContainerMap button:hover {
+    background-color: #c3a678;
+    transform: translateY(-2px);
+}

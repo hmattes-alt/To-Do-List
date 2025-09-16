@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title >Catalogo Videogiochi</title>
+  <link rel="stylesheet" href="estetica.css">
+  
+</head>
+<body>
+  <div class="header">
+    <div class="img_cont">
+      <img src="controller.svg" alt="controller" id="img_controller">
+    </div>
+    
+    <h1 id="titolo" >Catalogo Videogiochi</h1>
+  </div>
+
+      <h2 style="text-align: center; color: rgb(0, 0, 0); font-size: 50px;"> Catalogo Videogiochi </h2>
+
+      <div class="buttons_array_map">
+
+            <!-- Bottone per Array Mode -->
+            <button id="switchArrayMode">
+                <img src="lista.svg" alt="List_img" id="lista_img"> Array Mode
+            </button>
+
+            <!-- Bottone per Map Mode -->
+            <button id="switchMapMode">
+                <img src="map.svg" alt="map_img" id="map_img"> Map Mode
+            </button>
+
+          </div>
+
+            <!-- Container dove verrà inserito dinamicamente il DOM per Array o Map -->
+            <div id="arrayContainer"></div>
+            <div id="mapContainer"></div>
+
+
+      <script src="../src/typescript.js"></script>
+      <script src="map.js"></script>
+
+
+</body>
+</html>
+
+
