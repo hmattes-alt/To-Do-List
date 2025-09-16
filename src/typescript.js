@@ -6,17 +6,17 @@ document.addEventListener("DOMContentLoaded", function() {
     let arrayModeVisible = false;
 
 
-    // Carico subito i dati salvati
+   
     caricaVideogiochi();
 
     switchArrayMode.addEventListener("click", function () {
         arrayModeVisible = !arrayModeVisible;
         if (arrayModeVisible) {
             mostraArrayMode();
-            arrayContainer.style.display = "block"; // mostra container
+            arrayContainer.style.display = "block"; 
         } else {
             arrayContainer.innerHTML = "";
-            arrayContainer.style.display = "none";  // nascondi container
+            arrayContainer.style.display = "none";  
         }
     });
 
@@ -76,12 +76,12 @@ document.addEventListener("DOMContentLoaded", function() {
             aggiornaTabellaConArray(risultati);
         });
 
-        // Ricarico tabella con i dati già salvati
+        
         aggiornaTabella();
 
 
         aggiungiFakeBtn.addEventListener("click", function () {
-            aggiungiFakeTodo(); // qui si usa la Promise
+            aggiungiFakeTodo(); 
         });
     }
 
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    //function aggiorna tabella
+    
 
     function aggiornaTabellaConArray(array) {
     const tabellaDOM = document.getElementById("tabella");
@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function() {
     for (let gioco of array) {
         const riga = document.createElement("tr");
 
-        // Status con pallino
+        
         const statusHtml = gioco.status
             ? `<div class="status-dot status-completato"><span></span>Completato</div>`
             : `<div class="status-dot status-noncompletato"><span></span>Non completato</div>`;
@@ -189,16 +189,16 @@ document.addEventListener("DOMContentLoaded", function() {
 }
 
         function aggiungiFakeTodo() {
-            return fetch('https://jsonplaceholder.typicode.com/todos?_limit=1') // prendiamo solo un todo
+            return fetch('https://jsonplaceholder.typicode.com/todos?_limit=1') 
                 .then(response => {
                     if (!response.ok) throw new Error("Errore nella richiesta");
                     return response.json();
                 })
                 .then(data => {
-                    // data è un array di oggetti
+                    
                     const todo = data[0];
 
-                    // aggiungiamo il todo come "gioco" nel nostro array
+                    
                     videogiochi.push({
                         id: Date.now(),
                         titolo: todo.title,

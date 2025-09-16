@@ -1,35 +1,34 @@
-//ricreare le logiche della to-do-list creata con l'array
 
-//type union , creazione di oggetto di stringhe
+
+
 type GenereVideogioco = "azione" | "avventura" | "rpg" | "gacha" | "sportivo";
 
-//creazione interfaccia
+
 interface videogioco {
     id: number,
     titolo: string,
-    genere: GenereVideogioco, //variabile che consente di poter avere più attirbuti
+    genere: GenereVideogioco, 
     status: boolean,
 }
 
 let videogiochi: videogioco[] = [];
 
-//input
+
 const inputNuovoGioco = document.getElementById("inputNuovoGioco") as HTMLInputElement;
 const inputGenere = document.getElementById("inputGenere") as HTMLSelectElement;
 const inputStatus = document.getElementById("inputStatus") as HTMLSelectElement;
 
-//bottoni
-const aggiungiGioco = document.getElementById("aggiungiGioco") as HTMLButtonElement;
-const rimuoviGame = document.querySelectorAll<HTMLButtonElement>(".rimuoviGiocoBtn"); // Se vuoi creare un bottone “Elimina” per ogni riga della tabella, devi usare una classe, non un ID.
 
-//da definire
+const aggiungiGioco = document.getElementById("aggiungiGioco") as HTMLButtonElement;
+const rimuoviGame = document.querySelectorAll<HTMLButtonElement>(".rimuoviGiocoBtn");
+
+
 const tastoRicerca = document.getElementById("tastoRicerca") as HTMLButtonElement;
 
 
-//
+
 const tBody = document.createElement("tbody");
 
-//function  bottoni e tasto cerca event listeners e creazione token, 
 
 function aggiungiVideogioco(): void {
 
@@ -51,9 +50,9 @@ function aggiungiVideogioco(): void {
             status: status
         };
 
-        videogiochi.push(newGame); //aggiunta dell'oggetto all'array videogiochi
+        videogiochi.push(newGame); 
 
-        // aggiornaTabella();
+        
     }
 }
 
@@ -68,22 +67,22 @@ function rimuoviGioco(id: number): void {
     if (trovaID !== -1) {
         videogiochi.splice(trovaID, 1);
         console.log("Gioco rimosso:", id);
-        // aggiornaTabella();
+       
     }
 }
 
 rimuoviGame.forEach((btn) => {
     btn.addEventListener("click", () => {
-        // Recupera l'id dal bottone
+        
         const id = Number(btn.dataset.id);
 
-        // Trova l'indice del gioco nell'array
+       
         const trovaID = videogiochi.findIndex(gioco => gioco.id === id);
 
         if (trovaID !== -1) {
-            videogiochi.splice(trovaID, 1); // rimuove il gioco
+            videogiochi.splice(trovaID, 1); 
 
-            // aggiornaTabella();
+            
         }
     });
 });
@@ -100,7 +99,7 @@ function aggiornaTabella(): void {
 
     for (let i = 0; i < videogiochi.length; i++) {
         const gioco = videogiochi[i];
-        if (!gioco) continue; // sicurezza TS
+        if (!gioco) continue; 
 
         const riga = document.createElement("tr");
 
@@ -116,14 +115,14 @@ function aggiornaTabella(): void {
         const cellaStatus = document.createElement("td");
         cellaStatus.textContent = gioco.status ? "giocato" : "non giocato";
 
-        // Bottone Rimuovi
+        
         const rimuoviTasto = document.createElement("button");
         rimuoviTasto.innerText = "rimuovi";
         rimuoviTasto.addEventListener("click", () => {
             rimuoviGioco(gioco.id);
         });
 
-        // Bottone Cambia Status
+        
         const cellaCambiaStatus = document.createElement("td");
         const cambiaStatus = document.createElement("button");
         cambiaStatus.innerText = "cambia Status";
@@ -137,8 +136,8 @@ function aggiornaTabella(): void {
         const cancellaTuttoBtn = document.createElement("button");
         cancellaTuttoBtn.innerText = "Cancella Tutto";
         cancellaTuttoBtn.addEventListener("click", () => {
-            cancellaTutto(); // richiama la funzione già definita
-            aggiornaTabella(); // aggiorna la tabella vuota
+            cancellaTutto(); 
+            aggiornaTabella(); 
         });
 
         const BottoneCompletato = document.createElement("button");
@@ -156,7 +155,7 @@ function aggiornaTabella(): void {
         })
         
 
-        // Appendo le celle alla riga
+        
         riga.appendChild(cellaIndice);
         riga.appendChild(cellaTitolo);
         riga.appendChild(cellaGenere);
@@ -166,11 +165,11 @@ function aggiornaTabella(): void {
         cellaCambiaStatus.appendChild(cambiaStatus);
 
 
-        // Appendo la riga al tbody
+        
         tBody.appendChild(riga);
     }
 
-    // Inserisce il tbody nella tabella esistente nel DOM
+   
     const tabellaDOM = document.getElementById("tabella") as HTMLTableElement;
     tabellaDOM.innerHTML = "";
     tabellaDOM.appendChild(tBody);
@@ -178,12 +177,12 @@ function aggiornaTabella(): void {
 
 // ===================== TOKEN =====================
 function creaToken(): string {
-    // genera un numero casuale tra 100000 e 999999 come token
+    
     const token = Math.floor(Math.random() * 900000) + 100000;
     return token.toString();
 }
 
-// ===================== FUNZIONE AGGIORNA TAB CON ARRAY FILTRATO =====================
+
 function aggiornaTabellaConArray(arrayDaMostrare: videogioco[]): void {
     tBody.innerHTML = "";
 
@@ -218,26 +217,26 @@ function aggiornaTabellaConArray(arrayDaMostrare: videogioco[]): void {
     tabellaDOM.appendChild(tBody);
 }
 
-// ===================== EVENT LISTENER TASTO RICERCA =====================
+
 const inputRicerca = document.getElementById("inputRicerca") as HTMLInputElement;
 
 tastoRicerca.addEventListener("click", () => {
-    const testoRicerca = inputRicerca.value.toLowerCase(); // prendi il testo e rendilo minuscolo
-    const token = creaToken(); // creo il token ogni volta che si clicca
+    const testoRicerca = inputRicerca.value.toLowerCase(); 
+    const token = creaToken(); 
 
-    console.log("Token ricerca:", token); // log del token per debug
+    console.log("Token ricerca:", token); 
 
     const risultati: videogioco[] = [];
 
     for (let i = 0; i < videogiochi.length; i++) {
     const gioco = videogiochi[i];
-    if (!gioco) continue; // sicurezza TS, salta se undefined o null
+    if (!gioco) continue; 
 
     if (gioco.titolo.toLowerCase().includes(testoRicerca)) {
         risultati.push(gioco);
     }
 }
 
-    // Aggiorna la tabella con i risultati
+    
     aggiornaTabellaConArray(risultati);
 });

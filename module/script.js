@@ -1,10 +1,9 @@
 
 function ArrayMode() {
-  
-  //bottone che rimane anche dopo averlo premuto
+
   const content = document.getElementById("arrayContainer");
 
-  // sostituisco il bottone con form + tabella
+ 
   content.innerHTML = `
     <div id="arrayModeContainer">
 
@@ -60,19 +59,19 @@ function ArrayMode() {
     </div>
   `;
 
-  // Array dei giochi
+ 
   let videogiochi = [];
   let generiAdded = [];
   let statusAdded = [];
 
-  // riferimenti DOM
+  
   const aggiugiGiocoArray = document.getElementById("btnAddGame");
   const input = document.getElementById("inserire_Gioco");
   const tbody = document.querySelector("table tbody");
   const casellaRicerca = document.getElementById("barraRicercaGiocoArray");
   const bottonecerca = document.getElementById("ricercaGiocoArray");
 
-  // Caricamento da localStorage
+  
   const datiSalvati = localStorage.getItem("DatiSalvati");
   if (datiSalvati) {
     const data = JSON.parse(datiSalvati);
@@ -114,7 +113,7 @@ function ArrayMode() {
       `;
       tbody.appendChild(riga);
 
-      // bottone cambia status
+      
       riga.querySelector(".statusBtn").addEventListener("click", () => {
         statusAdded[i] =
           statusAdded[i] === "giocato" ? "non giocato" : "giocato";
@@ -122,7 +121,7 @@ function ArrayMode() {
         aggiornaTabellaArray();
       });
 
-      // bottone elimina
+
       riga.querySelector(".removeBtn").addEventListener("click", () => {
         if (confirm("Sei sicuro di voler rimuovere il gioco?")) {
           videogiochi.splice(i, 1);
@@ -135,10 +134,10 @@ function ArrayMode() {
     });
   }
 
-  // stampa iniziale
+  
   aggiornaTabellaArray();
 
-  // aggiunta gioco
+  
   aggiugiGiocoArray.addEventListener("click", () => {
     const titolo = input.value.trim();
     const genere = document.querySelector('input[name="genere"]:checked')?.value;
@@ -167,20 +166,21 @@ function ArrayMode() {
 
     tbody.innerHTML = "";
 
-    // Creiamo un array con gli indici dei giochi che corrispondono alla ricerca
+    
     const risultati = videogiochi
       .map((gioco, i) => {
-        // Per ogni gioco, controlliamo se il titolo o il genere contiene la query
+        
+
         if (
-          gioco.toLowerCase().includes(query) ||       // titolo corrisponde
-          generiAdded[i].toLowerCase().includes(query) // genere corrisponde
+          gioco.toLowerCase().includes(query) ||       
+          generiAdded[i].toLowerCase().includes(query) 
         ) {
-          return i;   // se corrisponde, restituiamo l'indice del gioco
+          return i;   
         } else {
-          return -1;  // se non corrisponde, restituiamo -1
+          return -1;  
         }
       })
-      .filter(i => i !== -1); // rimuoviamo tutti i -1 per avere solo gli indici validi
+      .filter(i => i !== -1); 
 
 
     if (risultati.length === 0) {
@@ -238,7 +238,7 @@ document.getElementById("switchArrayMode").addEventListener("click", () => {
         container.innerHTML = "";
         mostraArray = false;
     } else {
-        ArrayMode();  // qui chiami la funzione manualmente
+        ArrayMode();  
         mostraArray = true;
     }
 });

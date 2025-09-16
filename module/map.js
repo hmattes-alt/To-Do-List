@@ -3,7 +3,6 @@ function mapMode() {
     const container = document.getElementById("mapContainer");
 
     
-    // Inseriamo il form + tabella nel container
     container.innerHTML = `
         <div class="Mappa_container">
             <input type="text" id="barraMap" placeholder="Cerca gioco/genere">
@@ -27,19 +26,19 @@ function mapMode() {
 
     const videogiochi = new Map();
 
-    // ===== Selezione elementi DOM corretti =====
+    
     const barraMap = container.querySelector("#barraMap");
     const btnCercaMap = container.querySelector("#btnCercaMap");
     const input = container.querySelector("#inserireGiocoMap");
     const selectGenere = container.querySelector("#genereSelectMap");
     const btnAdd = container.querySelector("#btnAddGameMap");
 
-    // ===== Funzione di ricerca =====
+    
     function ricercaMap() {
         const testoScritto = barraMap.value.trim();
         if (!testoScritto) return;
 
-        // Filtra i giochi in base al titolo o genere
+        
         const risultati = Array.from(videogiochi.values()).filter(gioco =>
             gioco.titolo.toLowerCase().includes(testoScritto.toLowerCase()) ||
             gioco.genere.toLowerCase().includes(testoScritto.toLowerCase())
@@ -51,7 +50,7 @@ function mapMode() {
 
         const table = document.createElement("table");
 
-        // Header tabella
+        
         const header = document.createElement("tr");
         ["ID", "Titolo", "Genere", "Completato", "Azioni"].forEach(h => {
             const th = document.createElement("th");
@@ -60,7 +59,7 @@ function mapMode() {
         });
         table.appendChild(header);
 
-        // Aggiungi risultati
+        
         risultati.forEach(gioco => {
             const riga = document.createElement("tr");
             riga.innerHTML = `
@@ -76,19 +75,19 @@ function mapMode() {
         tableContainer.appendChild(table);
     }
 
-    // ===== Caricamento dati da localStorage =====
+    
     const datiSalvati = localStorage.getItem('DatiSalvatiMap');
     if (datiSalvati) {
         const parsed = JSON.parse(datiSalvati);
         parsed.forEach(item => videogiochi.set(item.id, item));
     }
 
-    // ===== Salvataggio su localStorage =====
+    
     const salvaSuStorage = () => {
         localStorage.setItem('DatiSalvatiMap', JSON.stringify([...videogiochi.values()]));
     };
 
-    // ===== Funzioni principali =====
+    
     function aggiungiVideogiocoMap(titolo, genere) {
         if (!titolo) return;
         const id = Date.now().toString() + Math.floor(Math.random() * 1000);
@@ -111,24 +110,24 @@ function mapMode() {
         renderTable();
     }
 
-    // ===== Render tabella completa =====
+    
     function renderTable() {
         const tableContainer = container.querySelector("#tableContainerMap");
         tableContainer.innerHTML = "";
 
-        // Controlli globali
+        
         const controls = document.createElement("div");
-        ["Clear All", "Mark All", "Unmark All", "Remove Completed"].forEach(txt => {
+        ["cancella tutto", "segna come completato", "non completato", "Rimuovi"].forEach(txt => {
             const btn = document.createElement("button");
             btn.textContent = txt;
 
-            if (txt === "Clear All")
+            if (txt === "cancella tutto")
                 btn.onclick = () => { videogiochi.clear(); salvaSuStorage(); renderTable(); };
-            if (txt === "Mark All")
+            if (txt === "segna come completato")
                 btn.onclick = () => { for (const g of videogiochi.values()) g.completato = true; salvaSuStorage(); renderTable(); };
-            if (txt === "Unmark All")
+            if (txt === "non completato")
                 btn.onclick = () => { for (const g of videogiochi.values()) g.completato = false; salvaSuStorage(); renderTable(); };
-            if (txt === "Remove Completed")
+            if (txt === "rimuovi")
                 btn.onclick = () => {
                     for (const [id, g] of [...videogiochi])
                         if (g.completato) videogiochi.delete(id);
@@ -140,10 +139,10 @@ function mapMode() {
         });
         tableContainer.appendChild(controls);
 
-        // Creazione tabella
+        
         const table = document.createElement("table");
 
-        // Header tabella
+        
         const header = document.createElement("tr");
         ["ID", "Titolo", "Genere", "Completato", "Azioni"].forEach(h => {
             const th = document.createElement("th");
@@ -152,7 +151,7 @@ function mapMode() {
         });
         table.appendChild(header);
 
-        // Righe tabella
+        
         for (const [id, gioco] of videogiochi) {
             const riga = document.createElement("tr");
             riga.innerHTML = `
@@ -172,7 +171,7 @@ function mapMode() {
         tableContainer.appendChild(table);
     }
 
-    // ===== Eventi =====
+    
     btnAdd.onclick = () => {
         const titolo = input.value.trim();
         const genere = selectGenere.value;
@@ -182,9 +181,9 @@ function mapMode() {
         input.value = "";
     };
 
-    btnCercaMap.onclick = ricercaMap; // 🔹 collega il pulsante di ricerca
+    btnCercaMap.onclick = ricercaMap;
 
-    // ===== Render iniziale =====
+    
     renderTable();
 }
 
@@ -197,10 +196,10 @@ document.getElementById("switchMapMode").addEventListener("click", () => {
     if (mapModeVisible) {
         container.innerHTML = "";
         mapModeVisible = false;
-        container.style.display = "none"; // mostra container
+        container.style.display = "none"; 
     } else {
-        mapMode();  // La tua funzione che popola il container
+        mapMode();  
         mapModeVisible = true;
-        container.style.display = "block"; // mostra container
+        container.style.display = "block"; 
     }
 });
